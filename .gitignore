@@ -806,3 +806,19 @@ frontend/node_modules/
 frontend/dist/
 frontend/.vite/
 frontend/coverage/
+
+# === cli-anything harness + frontend request helper ===
+# Override the lib/, test_*.py, *.md rules above so the harness ships whole.
+!agent-harness/
+!agent-harness/**
+!skills/
+!skills/**
+!frontend/lib/
+!frontend/lib/**
+# ...but still ignore build/runtime junk inside them:
+agent-harness/**/__pycache__/
+agent-harness/**/*.pyc
+agent-harness/**/*.egg-info/
+agent-harness/**/.pytest_cache/
+skills/**/__pycache__/
+frontend/lib/**/*.pyc

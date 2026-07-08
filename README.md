@@ -137,6 +137,26 @@ npm run dev
 
 ---
 
+## 💻 CLI 版本 (cli-anything-xianyu-super-butler)
+
+除了 Web 后台，仓库还自带一个**命令行 + REPL 工具** `cli-anything-xianyu-super-butler`（位于 [`agent-harness/`](./agent-harness)），方便脚本化运维和给 AI agent 调用：
+
+- **三套驱动**：HTTP API（运行中的服务）、SQLite 直读（离线巡检）、`global_config.yml`（配置）。
+- **读默认走本地 DB（离线、免登录）；写操作走 HTTP API**；每条命令都支持 `--json`。
+- **覆盖**：`project` / `config` / `server` / `cookies`（含扫码、密码登录）/ `orders`（刷新、发货、删除）/ `reply`（关键词 / 默认 / AI CRUD）/ `shipping` / `items` / `db` / `backup` / `session`（undo/redo）/ `repl`。
+
+```bash
+cd agent-harness
+pip install -e .                                              # 装到 PATH
+cli-anything-xianyu-super-butler                             # 进 REPL
+cli-anything-xianyu-super-butler --json orders list          # 离线读订单
+cli-anything-xianyu-super-butler --json reply keywords list <cid> --live   # 走 API
+```
+
+详见 [`agent-harness/cli_anything/xianyu_super_butler/README.md`](./agent-harness/cli_anything/xianyu_super_butler/README.md) 与 [`agent-harness/XIANYU-SUPER-BUTLER.md`](./agent-harness/XIANYU-SUPER-BUTLER.md)。
+
+---
+
 ## 🏗️ 技术栈
 
 **后端：** FastAPI · Python 3.11+ · SQLite · Playwright · WebSocket · Asyncio
@@ -148,6 +168,11 @@ npm run dev
 ---
 
 ## 🔄 更新日志
+
+### ✨ 新增：CLI 版本 cli-anything-xianyu-super-butler (2026-07-08)
+- **命令行 + REPL 工具** —— `agent-harness/` 下新增，支持 HTTP API / SQLite / config 三套驱动，所有命令支持 `--json`，便于脚本化与 AI agent 调用。
+- **全流程覆盖** —— 账号（扫码/密码登录）、订单（刷新/发货/删除）、回复规则（关键词/默认/AI CRUD）、发货、配置、备份等；读默认离线走 DB，写走 API。
+- **Docker 构建修复** —— 补 `entrypoint.sh`、`frontend/pnpm-lock.yaml`、`frontend/lib/request.ts`；修正 `Dockerfile-cn`（vite outDir `/static` + Playwright 国内镜像源）。
 
 ### ✨ 新增：订单列表单条订单操作 (2026-02-20)
 - **单条订单同步** - 点击同步按钮可单独刷新该订单最新状态
